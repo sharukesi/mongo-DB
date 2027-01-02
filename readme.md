@@ -34,4 +34,8 @@ db.collections.find({
 find({filed1:{c1,c2},f2: {c1,c2}},{select field})
 
 
-update
+$regex
+
+ 
+
+

@@ -1,29 +1,37 @@
 
 use('productDB')
 db.products.find(
-{ price: { $gt: 5000 } })
+{ $and: [{ category: "Electronics" },
+    { price: { $gt: 20000 }}]
+})
+
+use('productDB')
+db.products.find({
+  $or: [{ category: "Fashion" }, { category: "Accessories" }]
+})
 
 use('productDB')
 db.products.find(
-{ price: { $lt: 2000 } })
+{ $and: [
+    { rating: { $gt: 4 } }, { quantity: { $gt: 10 } }]})
 
 use('productDB')
 db.products.find(
-{ price: { $gte: 10000 } })
+{$or: [{ brand: "Nike" },{ brand: "Puma" }]}
+)
 
 use('productDB')
 db.products.find(
-{ price: { $lte: 3000 } })
+{$and: [{ price: { $lt: 2000 } },{ inStock: true }]}
+)
+
+use('productDB')
+db.products.find({
+  $or: [
+    { price: { $gt: 30000 } }, { rating: { $gt: 4.5 } }]
+})
 
 use('productDB')
 db.products.find(
-{ rating: { $eq: 4.5} })
-
-
-use('productDB')
-db.products.find(
-{ quantity: { $ne: 10} })
-
-use('productDB')
-db.products.find(
-{ price: { $gte: 1000, $lte: 5000 }} )
+{price: {$not: { $gt: 5000 } }
+})
